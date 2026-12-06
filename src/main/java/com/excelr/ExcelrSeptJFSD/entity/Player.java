@@ -1,0 +1,78 @@
+package com.excelr.ExcelrSeptJFSD.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+@ToString
+@Entity
+public class Player {
+	@Id
+	private int jerseyNumber;
+	private String playername;
+	private int matchesPlayed;
+	private int runScored;
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+//	public Player(int jerseyNumber, String playername, int matchesPlayed, int runScored) {
+//		super();
+//		this.jerseyNumber = jerseyNumber;
+//		this.playername = playername;
+//		this.matchesPlayed = matchesPlayed;
+//		this.runScored = runScored;
+//	}
+	//	@AllArgsConstructor
+//	public Player() {
+//		
+//	}@NoArgsConstructor
+//	public int getJerseyNumber() {
+//		return jerseyNumber;
+//	}
+	//@Getter @Setter
+//	public void setJerseyNumber(int jerseyNumber) {
+//		this.jerseyNumber = jerseyNumber;
+//	}
+//	public String getPlayername() {
+//		return playername;
+//	}
+//	public void setPlayername(String playername) {
+//		this.playername = playername;
+//	}
+//	public int getMatchesPlayed() {
+//		return matchesPlayed;
+//	}
+//	public void setMatchesPlayed(int matchesPlayed) {
+//		this.matchesPlayed = matchesPlayed;
+//	}
+//	public int getRunScored() {
+//		return runScored;
+//	}
+//	public void setRunScored(int runScored) {
+//		this.runScored = runScored;
+//	}
+//	@ToString
+}
