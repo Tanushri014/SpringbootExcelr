@@ -11,8 +11,12 @@ public class PlayerService {
 	@Autowired
 	PlayerRepository playerRepository;
 	
-	public void savePlayer() {
-		Player p1=new Player(18,"neha",1800,900);
+	public void savePlayer() throws Exception {
+		
+		Player p1=new Player(10,"neha",1800,900);
+		if(playerRepository.existsById(p1.getJerseyNumber())) {
+			throw new RuntimeException("Player by this id already exists");
+		}
 		playerRepository.save(p1);
 	}
 }
