@@ -1,6 +1,9 @@
 package com.excelr.ExcelrSeptJFSD.entity;
 
+
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -17,6 +20,8 @@ import lombok.ToString;
 @Entity
 public class Player {
 	@Id
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
+	//to generate primary key 
 	private int jerseyNumber;
 	private String playername;
 	private int matchesPlayed;

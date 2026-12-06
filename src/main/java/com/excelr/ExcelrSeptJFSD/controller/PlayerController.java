@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import org.springframework.web.bind.annotation.RestController;
 
+import com.excelr.ExcelrSeptJFSD.exception.PlayerNotFoundException;
 import com.excelr.ExcelrSeptJFSD.service.PlayerService;
 @RestController
 public class PlayerController {
@@ -20,7 +21,7 @@ public class PlayerController {
 			return "created";
 			
 		}
-		catch(Exception e) {
+		catch(PlayerNotFoundException e) {
 			e.printStackTrace();
 		}
 		return "";
