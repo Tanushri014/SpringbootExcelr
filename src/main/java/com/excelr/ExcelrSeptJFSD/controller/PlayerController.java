@@ -14,7 +14,7 @@ public class PlayerController {
 	@Autowired
 	PlayerService playerService;
 	
-	@GetMapping("/saveplayer")
+	@PostMapping("/saveplayer")
 	public String savePlayer() {
 		try {
 			playerService.savePlayer();
