@@ -10,4 +10,9 @@ public class HelloController {
 	public String test() {
 		return "Welcome to springboot";
 	}
+	
+	@RequestMapping("/test2")
+	public String test2() {
+		return "this is test 2 ";
+	}
 }
