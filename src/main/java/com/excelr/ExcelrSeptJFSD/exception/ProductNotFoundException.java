@@ -1,0 +1,9 @@
+package com.excelr.ExcelrSeptJFSD.exception;
+
+public class ProductNotFoundException extends RuntimeException{
+	
+	public ProductNotFoundException(String msg) {
+		super(msg);
+	}
+
+}
