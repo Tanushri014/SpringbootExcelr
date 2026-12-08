@@ -9,6 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -20,19 +21,38 @@ import com.excelr.ExcelrSeptJFSD.entity.Product;
 import com.excelr.ExcelrSeptJFSD.service.ProductService;
 
 import jakarta.validation.Valid;
-@Controller
+@Controller//We use @Controller because we want to return HTML pages, not JSON responses.
 
 public class ProductViewController {
 	
 	 @Autowired
 	    ProductService productService;
 		//Get mapping 
-		@GetMapping("/getAllProductViews")
+		@GetMapping("/products")
+		//Model is used to transfer data from the controller to the Thymeleaf HTML page.
 		public String showProducts(Model model) {
-			model.addAttribute("getAllProductViews",productService.getProductList());
+			model.addAttribute("products",productService.getProductList());
 		
-		return "Products";
+		return "Products";//return the products.html
+//		Spring Boot searches for:
+//
+//			src/main/resources/templates/Products.html
 		
+		}
+		 @GetMapping("/addProductView")
+		    public String showAddProductForm(Model model) {
+
+		        model.addAttribute("product", new ProductDto());
+
+		        return "addProduct";
+		    }
+		@PostMapping("/saveProduct")
+		public String saveProduct(@Valid @ModelAttribute("product") ProductDto productDto) {
+
+		productService.addProductDb(productDto);
+
+		return "redirect:/products";
+
 		}
 
 }
