@@ -64,4 +64,22 @@ public class ProductService {
 	
 		
 	}
+
+	public ProductDto getProductById(int id) {
+
+	    Product p = productRepository.findById(id)
+	            .orElseThrow(() -> new ProductNotFoundException("Product not found"));
+
+	    ProductDto dto = new ProductDto();
+
+	    dto.setProductCategory(p.getProductCategory());
+	    dto.setProductDescription(p.getProductDescription());
+	    dto.setProductName(p.getProductName());
+	    dto.setProductPrice(p.getProductPrice());
+	    dto.setProductUrl(p.getProductUrl());
+
+	    return dto;
+	}
+
+
 }

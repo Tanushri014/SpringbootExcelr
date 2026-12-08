@@ -1,10 +1,45 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
+    <title>Update Product</title>
 </head>
+
 <body>
+
+<h1>Update Product</h1>
+
+<form th:action="@{/updateProduct/{id}(id=${id})}"
+      th:object="${product}" method="post">
+
+    Product Name:
+    <input type="text" th:field="*{productName}">
+
+    <br><br>
+
+    Product Category:
+    <input type="text" th:field="*{productCategory}">
+
+    <br><br>
+
+    Product Description:
+    <input type="text" th:field="*{productDescription}">
+
+    <br><br>
+
+    Product Price:
+    <input type="number" th:field="*{productPrice}">
+
+    <br><br>
+
+    Product URL:
+    <input type="text" th:field="*{productUrl}">
+
+    <br><br>
+
+    <button type="submit">Update Product</button>
+
+</form>
 
 </body>
 </html>

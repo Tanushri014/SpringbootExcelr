@@ -1,58 +1,58 @@
-
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
 
-<head>
-    <title>Product Management</title>
-</head>
+<html xmlns:th="[http://www.thymeleaf.org](http://www.thymeleaf.org)">
+
+<head>     <title>Product Management</title> </head>
 
 <body>
 
-    <h1>Product List</h1>
-    <!-- Add Product Button -->
+<h1>Product List</h1>
 
+<!-- Add Product Button -->
 <a th:href="@{/addProductView}">
     <button type="button">Add Product</button>
 </a>
 
-<!-- Update Product Button -->
-
-<a th:href="@{/updateProductView}">
-    <button type="button">Update Product</button>
-</a>
-
-<!-- Delete Product Button -->
-
-<a th:href="@{/deleteProductView}">
-    <button type="button">Delete Product</button>
-</a>
-
 <h2>All Products</h2>
-    <table border="1">
 
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Category</th>
-            <th>Description</th>
-            <th>Price</th>
-        </tr>
+<table border="1">
 
-        <tr th:each="p : ${products}">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Actions</th>
+    </tr>
 
-            <td th:text="${p.productId}"></td>
+    <tr th:each="p : ${products}">
 
-            <td th:text="${p.productName}"></td>
+        <td th:text="${p.productId}"></td>
+        <td th:text="${p.productName}"></td>
+        <td th:text="${p.productCategory}"></td>
+        <td th:text="${p.productDescription}"></td>
+        <td th:text="${p.productPrice}"></td>
 
-            <td th:text="${p.productCategory}"></td>
+        <td>
+            <!-- Update Button -->
+            <a th:href="@{/updateProductView/{id}(id=${p.productId})}">
+                <button type="button">Update</button>
+            </a>
 
-            <td th:text="${p.productDescription}"></td>
+            <!-- Delete Button -->
+            <form th:action="@{/deleteProductView/{id}(id=${p.productId})}"
+                  method="post">
 
-            <td th:text="${p.productPrice}"></td>
+                <button type="submit">Delete</button>
 
-        </tr>
+            </form>
+        </td>
 
-    </table>
+    </tr>
+
+</table>
+
 
 </body>
 </html>

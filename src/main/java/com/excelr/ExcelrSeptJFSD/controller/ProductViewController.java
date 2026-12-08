@@ -33,7 +33,7 @@ public class ProductViewController {
 		public String showProducts(Model model) {
 			model.addAttribute("products",productService.getProductList());
 		
-		return "Products";//return the products.html
+		return "products";//return the products.html
 //		Spring Boot searches for:
 //
 //			src/main/resources/templates/Products.html
@@ -46,6 +46,17 @@ public class ProductViewController {
 
 		        return "addProduct";
 		    }
+		 
+		 @GetMapping("/updateProductView/{id}")
+		    public String showUpdateForm(@PathVariable int id,Model model ) {
+
+		        //we need to fetch previously existing record 
+			 ProductDto p=productService.getProductById(id);
+			 model.addAttribute("product", p);
+			 model.addAttribute("id", id);
+		        return "updateProduct";
+		    }
+		 
 		@PostMapping("/saveProduct")
 		public String saveProduct(@Valid @ModelAttribute("product") ProductDto productDto) {
 
@@ -54,5 +65,22 @@ public class ProductViewController {
 		return "redirect:/products";
 
 		}
+		
+		@PostMapping("/updateProduct/{id}")
+		public String updateProduct(@PathVariable int id,@ModelAttribute ProductDto productDto) {
 
+		productService.updateProduct(id,productDto);
+
+		return "redirect:/products";
+
+		}
+		
+		
+		@PostMapping("/deleteProductView/{id}")
+		public String deleteProduct(@PathVariable int id) {
+
+		    productService.deleteProduct(id);
+
+		    return "redirect:/products";
+		}
 }
